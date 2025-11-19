@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrinho de Compras</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      font-weight: 300; /* FONTE MAIS FINA */
+    }
+
+    header {
+      background: #000;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.5em;
+      letter-spacing: 1px;
+      font-weight: 300;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-weight: 300;
+    }
+
+    th, td {
+      text-align: center;
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      font-weight: 300;
+    }
+
+    th {
+      background-color: #f8f8f8;
+      font-weight: 300;
+    }
+
+    img {
+      width: 70px;
+      border-radius: 8px;
+    }
+
+    .quantidade {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quantidade button {
+      padding: 5px 10px;
+      border: none;
+      background: #444;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 300;
+    }
+
+    .quantidade button:hover {
+      background: #666;
+    }
+
+    .remove-btn {
+      background: crimson;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 300;
+    }
+
+    .remove-btn:hover {
+      background: darkred;
+    }
+
+    .total {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 1.3em;
+      font-weight: 300;
+    }
+
+    .acoes {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 300;
+    }
+
+    .finalizar-btn {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .finalizar-btn:hover {
+      background: #0056b3;
+    }
+
+    .limpar-btn {
+      background: #444;
+      color: #fff;
+    }
+
+    .limpar-btn:hover {
+      background: #222;
+    }
+
+    @media (max-width: 700px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      td img {
+        margin: 0 auto;
+      }
+      .acoes {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>🛒 Carrinho de Compras</header>
+
+  <div class="container">
+    <table id="carrinhoTabela">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Nome</th>
+          <th>Preço</th>
+          <th>Quantidade</th>
+          <th>Subtotal</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody id="carrinhoCorpo">
+      </tbody>
+    </table>
+
+    <div class="total">
+      Total: <strong id="totalGeral">0 MT</strong>
+    </div>
+
+    <!-- BOTÕES LADO A LADO -->
+    <div class="acoes">
+      <button class="btn limpar-btn" onclick="removerTudo()">Remover Tudo</button>
+      <button class="btn finalizar-btn" onclick="finalizarCompra()">Finalizar Compra</button>
+    </div>
+
+  </div>
+
+  <script>
+    // Simulação dos produtos do carrinho
+    const produtosCarrinho = [
+      { id: 1, nome: "iPhone 14 Pro", preco: 125000, quantidade: 1, imagem: "https://via.placeholder.com/70" },
+      { id: 2, nome: "AirPods Pro", preco: 25000, quantidade: 2, imagem: "https://via.placeholder.com/70" }
+    ];
+
+    const corpo = document.getElementById('carrinhoCorpo');
+    const totalGeral = document.getElementById('totalGeral');
+
+    function atualizarCarrinho() {
+      corpo.innerHTML = '';
+      let total = 0;
+
+      produtosCarrinho.forEach(prod => {
+        const subtotal = prod.preco * prod.quantidade;
+        total += subtotal;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><img src="${prod.imagem}" alt="${prod.nome}"></td>
+          <td>${prod.nome}</td>
+          <td>${prod.preco.toLocaleString()} MT</td>
+          <td class="quantidade">
+            <button onclick="alterarQuantidade(${prod.id}, -1)">-</button>
+            ${prod.quantidade}
+            <button onclick="alterarQuantidade(${prod.id}, 1)">+</button>
+          </td>
+          <td>${subtotal.toLocaleString()} MT</td>
+          <td><button class="remove-btn" onclick="removerItem(${prod.id})">Remover</button></td>
+        `;
+        corpo.appendChild(tr);
+      });
+
+      totalGeral.textContent = total.toLocaleString() + " MT";
+    }
+
+    function alterarQuantidade(id, valor) {
+      const produto = produtosCarrinho.find(p => p.id === id);
+      if (!produto) return;
+      produto.quantidade = Math.max(1, produto.quantidade + valor);
+      atualizarCarrinho();
+    }
+
+    function removerItem(id) {
+      const index = produtosCarrinho.findIndex(p => p.id === id);
+      if (index > -1) produtosCarrinho.splice(index, 1);
+      atualizarCarrinho();
+    }
+
+    function removerTudo() {
+      produtosCarrinho.length = 0;
+      atualizarCarrinho();
+    }
+
+    function finalizarCompra() {
+      window.location.href = "pagamento.html";
+    }
+
+    atualizarCarrinho();
+  </script>
+
+</body>
+</html>

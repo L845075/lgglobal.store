@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Produto</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .painel-produto {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .imagem-grande {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .imagem-grande img {
+      width: 100%;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    .detalhes {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .detalhes h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .preco {
+      font-size: 24px;
+      color: #e60000;
+      margin-bottom: 15px;
+    }
+
+    .descricao {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .estoque-cores {
+      margin-bottom: 20px;
+    }
+
+    .cor-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .cor-bolinha {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .azul { background-color: #007bff; }
+    .preto { background-color: #000; }
+    .branco { background-color: #fff; border: 1px solid #aaa; }
+
+    .galeria {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .galeria img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      object-fit: cover;
+    }
+
+    .btn-comprar {
+      background: #c8102E;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+
+    .btn-comprar:hover {
+      background: #2c050c;
+    }
+
+    @media (max-width: 768px) {
+      .painel-produto {
+        flex-direction: column;
+      }
+
+      .imagem-grande, .detalhes {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="painel-produto">
+    <div class="imagem-grande">
+      <img id="imagemPrincipal" src="samsung/inst-samsung-a03-core-32gb-2gbprincipal.jpg" alt="Samsung A05">
+      <div class="galeria">
+        <img src="samsung/inst-samsung-a03-core-32gb-2gba111.jpg" onclick="trocarImagem(this.src)">
+        <img src="samsung/inst-samsung-a03-core-32gb-2gbd3333.jpg" onclick="trocarImagem(this.src)">
+        <img src="samsung/inst-samsung-a03-core-32gb-2gbs4444.jpg" onclick="trocarImagem(this.src)">
+      </div>
+    </div>
+
+    <div class="detalhes">
+      <h1>Samsung Galaxy A03 Core 32 GB 2 GB RAM Dual SIM
+</h1>
+      <div class="preco">MZN 8.500,00</div>
+      <div class="descricao">
+        O Samsung Galaxy A03 Core é um smartphone acessível com uma tela grande de 6,5 polegadas, processador octa-core, câmera traseira de 8 MP e bateria de 5000 mAh. Ideal para quem busca um dispositivo funcional e econômico.
+      </div>
+
+      <div class="estoque-cores">
+        <strong>Cores disponíveis:</strong>
+        <div class="cor-item"><span class="cor-bolinha azul"></span> Azul - 0 unidades</div>
+        <div class="cor-item"><span class="cor-bolinha preto"></span> Preto - 10 unidades</div>
+        <div class="cor-item"><span class="cor-bolinha branco"></span> Branco - 0 unidades</div>
+      </div>
+<button class="btn-comprar" onclick="comprar()">Comprar Agora</button>
+    </div>
+  </div>
+<script>
+  let corSelecionada = "Preto"; // como só preto tem estoque
+
+  function trocarImagem(src) {
+    document.getElementById("imagemPrincipal").src = src;
+  }
+
+  function comprar() {
+    const produto = document.querySelector(".detalhes h1").innerText;
+    const preco = document.querySelector(".preco").innerText.replace("MZN", "").replace(",", "").trim();
+    const imagem = document.getElementById("imagemPrincipal").src;
+
+    // Enviar para confirmacao.html
+    const url =
+      `confirmacao.html?produto=${encodeURIComponent(produto)}` +
+      `&preco=${encodeURIComponent(preco)}` +
+      `&cor=${encodeURIComponent(corSelecionada)}` +
+      `&imagem=${encodeURIComponent(imagem)}`;
+
+    window.location.href = url;
+  }
+</script>
+ <!-- Outras imagens do mesmo produto -->
+<div style="max-width: 1200px; margin: 40px auto; background: #fff; padding: 40px 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+  <h2 style="font-size: 26px; margin-bottom: 40px; text-align: center; color: #222;">Mais detalhes</h2>
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 60px;">
+
+    <!-- Imagem 1 -->
+    <div style="text-align: center;">
+      <img src="samsung/1_2122222.jpg" alt="Frontal"
+           style="width: 500px; height: auto; max-width: 100%; border-radius: 15px; object-fit: cover; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+           onclick="trocarImagem(this.src)">
+      <p style="margin-top: 15px; font-size: 16px; color: #444;">
+        <strong>Veja tudo, veja mais nítido
+</strong>O ecrã continua. Desfrute dos seus jogos, filmes e conteúdos favoritos com o vasto ecrã de 6,7 polegadas HD+.
+      </p>
+    </div>
+
+    <!-- Imagem 2 -->
+    <div style="text-align: center;">
+      <img src="samsung/4_12baterr.jpg" alt="Traseira"
+           style="width: 500px; height: auto; max-width: 100%; border-radius: 15px; object-fit: cover; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+           onclick="trocarImagem(this.src)">
+      <p style="margin-top: 15px; font-size: 16px; color: #444;">
+        <strong>Potência que o mantém em actividade
+</strong> bateria de 5000 mAh dá-lhe mais tempo para fazer o que gosta: streaming, partilhas, jogos e muito mais.
+         E com até 25 W de Carregamento Super Rápido, o Galaxy volta à potência máxima rapidamente.
+      </p>
+    </div>
+
+    <!-- Imagem 3 -->
+    <div style="text-align: center;">
+      <img src="samsung/2_2033333.jpg" alt="Completo"
+           style="width: 500px; height: auto; max-width: 100%; border-radius: 15px; object-fit: cover; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+           onclick="trocarImagem(this.src)">
+      <p style="margin-top: 15px; font-size: 16px; color: #444;">
+        <strong>Capte o mundo em diferentes ângulos
+</strong>Capture fotos nítidas e bonitas dos seus momentos favoritos com a brilhante câmera principal de 8 MP do Galaxy A03 Core
+. Ou vire-a e use a câmera frontal de 5 MP para colocar os holofotes em você.
+      </p>
+    </div>
+
+    <!-- Imagem 4 -->
+    <div style="text-align: center;">
+      <img src="samsung/3_1444444.jpg" alt="Caixa"
+           style="width: 500px; height: auto; max-width: 100%; border-radius: 15px; object-fit: cover; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+           onclick="trocarImagem(this.src)">
+      <p style="margin-top: 15px; font-size: 16px; color: #444;">
+        <strong>Continue com o divertimento
+</strong> O processador Octa-core e a memória RAM de 4 GB garantem que o seu Galaxy A05
+         funciona sem problemas, mesmo quando está a jogar ou a transmitir conteúdos.
+         E com 64 GB de armazenamento interno, tem espaço suficiente para tudo o que precisa.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+
+</body>
+</html>

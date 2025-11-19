@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Samsung Style</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+      background: #f9f9f9;
+      color: #222;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #fff;
+      padding: 15px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 22px;
+      color: #c8102E;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #c8102E;
+    }
+
+    .search-box {
+      display: flex;
+      background: #eee;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 34px;
+      width: 220px;
+      margin-left: 20px;
+      position: relative;
+    }
+
+    .search-box input {
+      border: none;
+      padding: 0 12px;
+      flex: 1;
+      font-size: 14px;
+      outline: none;
+      background: transparent;
+    }
+
+    .search-box button {
+      border: none;
+      background: #c8102E;
+      color: white;
+      cursor: pointer;
+      padding: 0 14px;
+      font-size: 16px;
+    }
+
+    #resultadoPesquisa {
+      position: absolute;
+      top: 36px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      max-height: 180px;
+      overflow-y: auto;
+      display: none;
+      z-index: 1001;
+    }
+
+    #resultadoPesquisa div {
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 100px 24px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+    }
+
+    .produto-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .produto-imagem {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      background: #f8f8f8;
+    }
+
+    .produto-info {
+      padding: 14px;
+    }
+
+    .produto-nome {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .produto-preco {
+      font-weight: bold;
+      color: #c8102E;
+      margin-bottom: 10px;
+    }
+
+    .btn-adicionar {
+      background: #c8102E;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-adicionar:hover {
+      background: #42050f;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+        color: #c8102E;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .search-box {
+        width: 160px;
+      }
+
+      .produtos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">LG GLOBAL STORE</div>
+    <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
+    <nav>
+      <a href="dashboard.html">Início</a>
+      <a href="#">Produtos</a>
+      <a href="contactos.html">Contacte-nos</a>
+    </nav>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Pesquisar produtos..." autocomplete="off" />
+      <button id="btnPesquisar">🔍</button>
+      <div id="resultadoPesquisa"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="produtos-grid" id="produtosGrid">
+      <!-- Produto 1 -->
+      <div class="produto-card" data-nome="iphone 14 pro max">
+        <img class="produto-imagem" src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-max-gold-select?wid=940&hei=1112&fmt=png-alpha&.v=1660753619946" alt="iPhone 14 Pro Max" />
+        <div class="produto-info">
+          <div class="produto-nome">iPhone 14 Pro Max</div>
+          <div class="produto-preco">MZN 150,000</div>
+          <button class="btn-adicionar">Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- Produto 2 -->
+      <div class="produto-card" data-nome="ipad pro 11">
+        <img class="produto-imagem" src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/ipad-pro-11-select-202104?wid=940&hei=1112&fmt=png-alpha&.v=1617126617000" alt="iPad Pro" />
+        <div class="produto-info">
+          <div class="produto-nome">iPad Pro 11”</div>
+          <div class="produto-preco">MZN 85,000</div>
+          <button class="btn-adicionar">Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- Produto 3 -->
+      <div class="produto-card" data-nome="macbook air">
+        <img class="produto-imagem" src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/macbook-air-spacegray-select-202011?wid=904&hei=840&fmt=jpeg&qlt=80&.v=1604278672000" alt="MacBook Air" />
+        <div class="produto-info">
+          <div class="produto-nome">MacBook Air</div>
+          <div class="produto-preco">MZN 130,000</div>
+          <button class="btn-adicionar">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const input = document.getElementById('searchInput');
+    const resultadoPesquisa = document.getElementById('resultadoPesquisa');
+    const produtos = Array.from(document.querySelectorAll('.produto-card'));
+
+    input.addEventListener('input', () => {
+      const texto = input.value.toLowerCase().trim();
+      if (!texto) {
+        resultadoPesquisa.style.display = 'none';
+        return;
+      }
+
+      const resultados = produtos.filter(p => p.dataset.nome.includes(texto));
+
+      if (resultados.length === 0) {
+        resultadoPesquisa.innerHTML = '<div>Nenhum produto encontrado</div>';
+      } else {
+        resultadoPesquisa.innerHTML = resultados.map(p =>
+          `<div data-nome="${p.dataset.nome}">${p.querySelector('.produto-nome').textContent}</div>`
+        ).join('');
+      }
+      resultadoPesquisa.style.display = 'block';
+    });
+
+    resultadoPesquisa.addEventListener('click', (e) => {
+      if (e.target.dataset.nome) {
+        produtos.forEach(p => p.style.display = 'none');
+        const prod = produtos.find(p => p.dataset.nome === e.target.dataset.nome);
+        if (prod) prod.style.display = 'flex';
+        resultadoPesquisa.style.display = 'none';
+        input.value = e.target.textContent;
+      }
+    });
+
+    document.getElementById('btnPesquisar').addEventListener('click', () => {
+      const texto = input.value.toLowerCase().trim();
+      produtos.forEach(p => {
+        const nome = p.dataset.nome;
+        p.style.display = nome.includes(texto) ? 'flex' : 'none';
+      });
+      resultadoPesquisa.style.display = 'none';
+    });
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.search-box')) {
+        resultadoPesquisa.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

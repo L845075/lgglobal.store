@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Produto</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .painel-produto {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .imagem-grande { flex: 1; min-width: 300px; }
+    .imagem-grande img { width: 100%; border-radius: 15px; object-fit: cover; }
+
+    .detalhes { flex: 1; min-width: 300px; }
+    .detalhes h1 { font-size: 28px; margin-bottom: 10px; color: #222; }
+    .preco { font-size: 24px; color: #e60000; margin-bottom: 15px; }
+    .descricao { font-size: 16px; color: #555; margin-bottom: 20px; }
+
+    .estoque-cores { margin-bottom: 20px; }
+    .cor-item { display: flex; align-items: center; margin-bottom: 8px; font-size: 15px; cursor: pointer; }
+    .cor-bolinha { width: 20px; height: 20px; border-radius: 50%; margin-right: 10px; border: 1px solid #ccc; }
+    .azul { background-color: #007bff; }
+    .preto { background-color: #000; }
+    .branco { background-color: #fff; border: 1px solid #aaa; }
+
+    .galeria { display: flex; gap: 10px; margin-top: 15px; }
+    .galeria img { width: 60px; height: 60px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer; object-fit: cover; }
+
+    .btn-comprar {
+      background: #c8102E;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+    .btn-comprar:hover { background: #2c050c; }
+
+    @media (max-width: 768px) {
+      .painel-produto { flex-direction: column; }
+      .imagem-grande, .detalhes { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="painel-produto">
+    <div class="imagem-grande">
+      <img id="imagemPrincipal" src="samsung/inst-samsung-a05-64gb-4gbw.jpg" alt="Samsung A05">
+      <div class="galeria">
+        <img src="samsung/inst-samsung-a05-64gb-4gbs1111.jpg" onclick="trocarImagem(this.src)">
+        <img src="samsung/inst-samsung-a05-64gb-4gba2222.jpg" onclick="trocarImagem(this.src)">
+        <img src="samsung/inst-samsung-a05-64gb-4gb333.jpg" onclick="trocarImagem(this.src)">
+      </div>
+    </div>
+
+    <div class="detalhes">
+      <h1>Samsung Galaxy A05</h1>
+
+      <label for="memoria" style="display: block; font-size: 16px; margin-bottom: 8px; color: #333;"><strong>Escolha a memória:</strong></label>
+      <select id="memoria" onchange="atualizarPreco()" style="padding: 8px; font-size: 16px; margin-bottom: 15px;">
+        <option value="64GB / 4GB RAM - MZN 9.499">64GB / 4GB RAM - MZN 9.499</option>
+        <option value="128GB / 6GB RAM - MZN 10.499">128GB / 6GB RAM - MZN 10.499</option>
+        <option value="256GB / 8GB RAM - MZN 11.499">256GB / 8GB RAM - MZN 11.499</option>
+      </select>
+
+      <div id="precoAtual" class="preco">MZN 9.499</div>
+
+      <div class="descricao">
+        Smartphone com tela de 6.7", processador Octa-core, câmera dupla com inteligência artificial, bateria de longa duração, Android 13.
+      </div>
+
+      <div class="estoque-cores">
+        <strong>Cores disponíveis:</strong>
+        <div class="cor-item" onclick="selecionarCor('Azul')"><span class="cor-bolinha azul"></span> Azul - 5 unidades</div>
+        <div class="cor-item" onclick="selecionarCor('Preto')"><span class="cor-bolinha preto"></span> Preto - 8 unidades</div>
+        <div class="cor-item" onclick="selecionarCor('Branco')"><span class="cor-bolinha branco"></span> Branco - 2 unidades</div>
+      </div>
+
+      <button class="btn-comprar" onclick="comprar()">Comprar Agora</button>
+    </div>
+  </div>
+
+  <!-- Código atualizado: integração entre itemsam1 e confirmacao -->
+<!-- Este documento contém as duas partes necessárias: itemsam1.html (envio) e confirmacao.html (recebimento) -->
+
+<!-- ========================= -->
+<!--  ARQUIVO: itemsam1.html  -->
+<!-- ========================= -->
+
+<!-- Apenas a parte do SCRIPT deve ser substituída -->
+<script>
+  let corSelecionada = 'Azul';
+
+  function trocarImagem(src) {
+    document.getElementById('imagemPrincipal').src = src;
+  }
+
+  function atualizarPreco() {
+    const select = document.getElementById('memoria');
+    const preco = document.getElementById('precoAtual');
+    const valorTexto = select.value.split('- MZN ')[1];
+    preco.innerText = `MZN ${valorTexto}`;
+  }
+
+  function selecionarCor(cor) {
+    corSelecionada = cor;
+    alert(`Cor selecionada: ${cor}`);
+  }
+
+  function comprar() {
+    const memoriaSelect = document.getElementById('memoria').value;
+    const preco = document.getElementById('precoAtual').innerText.replace('MZN ', '').trim();
+    const produto = document.querySelector('.detalhes h1').innerText;
+    const imagem = document.getElementById('imagemPrincipal').src;
+
+    // Envia tudo via URL para confirmacao.html
+    const url = `confirmacao.html?produto=${encodeURIComponent(produto)}&preco=${encodeURIComponent(preco)}&memoria=${encodeURIComponent(memoriaSelect)}&cor=${encodeURIComponent(corSelecionada)}&imagem=${encodeURIComponent(imagem)}`;
+
+    window.location.href = url;
+  }
+</script>
+
+
+<!-- ============================= -->
+<!--  ARQUIVO: confirmacao.html   -->
+<!-- ============================= -->
+<script>
+  function getParams() {
+    const url = new URL(window.location.href);
+    return {
+      produto: url.searchParams.get('produto'),
+      preco: url.searchParams.get('preco'),
+      cor: url.searchParams.get('cor'),
+      memoria: url.searchParams.get('memoria'),
+      imagem: url.searchParams.get('imagem')
+    };
+  }
+
+  function renderConfirmacaoDireta() {
+    const dados = getParams();
+
+    if(!dados.produto){
+      document.querySelector('#confirmTable tbody').innerHTML = `<tr><td colspan='5'>Nenhum produto recebido.</td></tr>`;
+      return;
+    }
+
+    const tbody = document.querySelector('#confirmTable tbody');
+    tbody.innerHTML = `
+      <tr>
+        <td><img src="${dados.imagem}" alt="${dados.produto}"></td>
+        <td>${dados.produto}<br><small>${dados.memoria}<br>Cor: ${dados.cor}</small></td>
+        <td>${dados.preco} MT</td>
+        <td>1</td>
+        <td>${dados.preco} MT</td>
+      </tr>
+    `;
+
+    document.getElementById('totalConfirm').textContent = `Total: ${dados.preco} MT`;
+  }
+
+  renderConfirmacaoDireta();
+</script>
+
+</body>
+</html>

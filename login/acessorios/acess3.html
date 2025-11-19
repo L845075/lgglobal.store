@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Produto</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .painel-produto {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .imagem-grande {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .imagem-grande img {
+      width: 100%;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    .detalhes {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .detalhes h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .preco {
+      font-size: 24px;
+      color: #e60000;
+      margin-bottom: 15px;
+    }
+
+    .descricao {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .estoque-cores {
+      margin-bottom: 20px;
+    }
+
+    .cor-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .cor-bolinha {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .azul { background-color: #007bff; }
+    .preto { background-color: #000; }
+    .branco { background-color: #fff; border: 1px solid #aaa; }
+
+    .galeria {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .galeria img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      object-fit: cover;
+    }
+
+    .btn-comprar {
+      background: #c8102E;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+
+    .btn-comprar:hover {
+      background: #2c050c;
+    }
+
+    @media (max-width: 768px) {
+      .painel-produto {
+        flex-direction: column;
+      }
+
+      .imagem-grande, .detalhes {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="painel-produto">
+    <div class="imagem-grande">
+      <img id="imagemPrincipal" src="../acessorios/1716376325851.png" alt="Samsung A05">
+      <div class="galeria">
+        <img src="../acessorios/1716376414264.png" onclick="trocarImagem(this.src)">
+        <img src="../acessorios/1716376340588.png" onclick="trocarImagem(this.src)">
+        <img src="../acessorios/1716376334523.png" onclick="trocarImagem(this.src)">
+      </div>
+    </div>
+
+    <div class="detalhes">
+      <h1>Cadeira Gamer</h1>
+      <div class="preco">MZN 7,550.00</div>
+        <div class="descricao">
+          </div>
+<button class="btn-comprar" onclick="comprar()">Comprar Agora</button>
+    </div>
+  </div>
+
+<script>
+  let corSelecionada = "Preto";
+
+  function trocarImagem(src) {
+    document.getElementById("imagemPrincipal").src = src;
+  }
+
+  function comprar() {
+    const produto = document.querySelector(".detalhes h1").innerText;
+    const preco = document.querySelector(".preco").innerText.replace("MZN", "").replace(",", "").trim();
+    const imagem = document.getElementById("imagemPrincipal").src;
+
+    // CORREÇÃO DO CAMINHO
+    const url =
+      `../../confirmacao.html?produto=${encodeURIComponent(produto)}` +
+      `&preco=${encodeURIComponent(preco)}` +
+      `&cor=${encodeURIComponent(corSelecionada)}` +
+      `&imagem=${encodeURIComponent(imagem)}`;
+
+    window.location.href = url;
+  }
+</script>
+ <!-- Outras imagens do mesmo produto -->
+<div style="max-width: 1200px; margin: 40px auto; background: #fff; padding: 40px 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+  <h2 style="font-size: 26px; margin-bottom: 40px; text-align: center; color: #222;">Mais detalhes</h2>
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 60px;">
+    <strong>
+</strong></p>
+    </div>
+
+  </div>
+</div>
+
+
+</body>
+</html>

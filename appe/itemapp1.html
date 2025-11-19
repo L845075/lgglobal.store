@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Produto</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .painel-produto {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .imagem-grande {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .imagem-grande img {
+      width: 100%;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    .detalhes {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .detalhes h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .preco {
+      font-size: 24px;
+      color: #e60000;
+      margin-bottom: 15px;
+    }
+
+    .descricao {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .estoque-cores {
+      margin-bottom: 20px;
+    }
+
+    .cor-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .cor-bolinha {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .azul { background-color: #007bff; }
+    .preto { background-color: #000; }
+    .branco { background-color: #fff; border: 1px solid #aaa; }
+
+    .galeria {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .galeria img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      object-fit: cover;
+    }
+
+    .btn-comprar {
+      background: #c8102E;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+
+    .btn-comprar:hover {
+      background: #2c050c;
+    }
+
+    @media (max-width: 768px) {
+      .painel-produto {
+        flex-direction: column;
+      }
+
+      .imagem-grande, .detalhes {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="painel-produto">
+    <div class="imagem-grande">
+      <img id="imagemPrincipal" src="samsung/inst-samsung-a05-64gb-4gbw.jpg" alt="Samsung A05">
+      <div class="galeria">
+        <img src="samsung/inst-samsung-a05-64gb-4gbs1111.jpg" onclick="trocarImagem(this.src)">
+        <img src="samsung/inst-samsung-a05-64gb-4gba2222.jpg" onclick="trocarImagem(this.src)">
+        <img src="samsung/inst-samsung-a05-64gb-4gb333.jpg" onclick="trocarImagem(this.src)">
+      </div>
+    </div>
+
+    <div class="detalhes">
+      <h1>Samsung Galaxy A05</h1>
+
+      <label for="memoria" style="display: block; font-size: 16px; margin-bottom: 8px; color: #333;"><strong>Escolha a memória:</strong></label>
+      <select id="memoria" onchange="atualizarPreco()" style="padding: 8px; font-size: 16px; margin-bottom: 15px;">
+        <option value="9499">64GB / 4GB RAM - MZN 9.499</option>
+        <option value="10499">128GB / 6GB RAM - MZN 10.499</option>
+        <option value="11499">256GB / 8GB RAM - MZN 11.499</option>
+      </select>
+
+      <div id="precoAtual" class="preco">MZN 9.499</div>
+
+      <div class="descricao">
+        Smartphone com tela de 6.7", processador Octa-core, câmera dupla com inteligência artificial, bateria de longa duração, Android 13.
+      </div>
+
+      <div class="estoque-cores">
+        <strong>Cores disponíveis:</strong>
+        <div class="cor-item"><span class="cor-bolinha azul"></span> Azul - 5 unidades</div>
+        <div class="cor-item"><span class="cor-bolinha preto"></span> Preto - 8 unidades</div>
+        <div class="cor-item"><span class="cor-bolinha branco"></span> Branco - 2 unidades</div>
+      </div>
+
+     <button class="btn-comprar" onclick="comprar()">Comprar Agora</button>
+    </div>
+  </div>
+
+<script>
+  let corSelecionada = "Preto";
+
+  function trocarImagem(src) {
+    document.getElementById("imagemPrincipal").src = src;
+  }
+
+  function comprar() {
+    const produto = document.querySelector(".detalhes h1").innerText;
+    const preco = document.querySelector(".preco").innerText.replace("MZN", "").replace(",", "").trim();
+    const imagem = document.getElementById("imagemPrincipal").src;
+
+    // CORREÇÃO DO CAMINHO
+    const url =
+      `../../confirmacao.html?produto=${encodeURIComponent(produto)}` +
+      `&preco=${encodeURIComponent(preco)}` +
+      `&cor=${encodeURIComponent(corSelecionada)}` +
+      `&imagem=${encodeURIComponent(imagem)}`;
+
+    window.location.href = url;
+  }
+</script>
+
+  <!-- Outras imagens do mesmo produto -->
+  <div style="max-width: 1200px; margin: 40px auto; background: #fff; padding: 40px 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="font-size: 26px; margin-bottom: 40px; text-align: center; color: #222;">Mais detalhes</h2>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 60px;">
+
+      <!-- Imagem 1 -->
+      <div style="text-align: center;">
+        <img src="samsung/detakhe.jpg" alt="Frontal"
+             style="width: 500px; max-width: 100%; border-radius: 15px; object-fit: cover; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+             onclick="trocarImagem(this.src)">
+        <p style="margin-top: 15px; font-size: 16px; color: #444;">
+          <strong>Veja tudo, veja mais nítido</strong><br>
+          O ecrã continua. Desfrute dos seus jogos, filmes e conteúdos favoritos com o vasto ecrã de 6,7 polegadas HD+.
+        </p>
+      </div>
+
+      <!-- Imagem 2 -->
+      <div style="text-align: center;">
+        <img src="samsung/bateria.jpg" alt="Traseira"
+             style="width: 500px; max-width: 100%; border-radius: 15px; object-fit: cover; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+             onclick="trocarImagem(this.src)">
+        <p style="margin-top: 15px; font-size: 16px; color: #444;">
+          <strong>Potência que o mantém em actividade</strong><br>
+          A bateria de 5000 mAh dá-lhe mais tempo para fazer o que gosta: streaming, partilhas, jogos e muito mais.
+        </p>
+      </div>
+
+      <!-- Imagem 3 -->
+      <div style="text-align: center;">
+        <img src="samsung/camera.jpg" alt="Câmera"
+             style="width: 500px; max-width: 100%; border-radius: 15px; object-fit: cover; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+             onclick="trocarImagem(this.src)">
+        <p style="margin-top: 15px; font-size: 16px; color: #444;">
+          <strong>Capte o mundo em diferentes ângulos</strong><br>
+          Câmera principal de 50 MP, câmera de profundidade de 2 MP e câmera frontal de 8 MP.
+        </p>
+      </div>
+
+      <!-- Imagem 4 -->
+      <div style="text-align: center;">
+        <img src="samsung/game.jpg" alt="Jogos"
+             style="width: 500px; max-width: 100%; border-radius: 15px; object-fit: cover; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+             onclick="trocarImagem(this.src)">
+        <p style="margin-top: 15px; font-size: 16px; color: #444;">
+          <strong>Continue com o divertimento</strong><br>
+          Processador Octa-core e memória RAM de 4 GB garantem desempenho fluido mesmo em jogos e streaming.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

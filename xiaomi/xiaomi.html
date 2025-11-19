@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xiaomi Style</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+      background: #f9f9f9;
+      color: #222;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #fff;
+      padding: 15px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 22px;
+      color: #c8102E;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #c8102E;
+    }
+
+    .search-box {
+      display: flex;
+      background: #eee;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 34px;
+      width: 220px;
+      margin-left: 20px;
+      position: relative;
+    }
+
+    .search-box input {
+      border: none;
+      padding: 0 12px;
+      flex: 1;
+      font-size: 14px;
+      outline: none;
+      background: transparent;
+    }
+
+    .search-box button {
+      border: none;
+      background: #c8102E;
+      color: white;
+      cursor: pointer;
+      padding: 0 14px;
+      font-size: 16px;
+    }
+
+    #resultadoPesquisa {
+      position: absolute;
+      top: 36px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      max-height: 180px;
+      overflow-y: auto;
+      display: none;
+      z-index: 1001;
+    }
+
+    #resultadoPesquisa div {
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 100px 24px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .produtos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 colunas fixas */
+  gap: 20px;
+}
+
+/* Responsivo */
+@media (max-width: 1024px) {
+  .produtos-grid {
+    grid-template-columns: repeat(3, 1fr); /* tablet */
+  }
+}
+
+@media (max-width: 768px) {
+  .produtos-grid {
+    grid-template-columns: repeat(2, 1fr); /* mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .produtos-grid {
+    grid-template-columns: 1fr; /* celulares pequenos */
+  }
+}
+
+    .produto-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .produto-imagem {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      background: #f8f8f8;
+    }
+
+    .produto-info {
+      padding: 14px;
+    }
+
+    .produto-nome {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .produto-preco {
+      font-weight: bold;
+      color: #c8102E;
+      margin-bottom: 10px;
+    }
+
+    .btn-adicionar {
+      background: #c8102E;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-adicionar:hover {
+      background: #4e0814;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+        color: #c8102E;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .search-box {
+        width: 160px;
+      }
+
+      .produtos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+      /*animacao*/
+/* Animação para levantar o card ao passar o mouse */
+.produto-card {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.produto-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+/*estrelas*/
+.produto-avaliacao {
+  font-size: 14px;
+  color: #ffb400;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.emoji-icone {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.emoji-icone:hover {
+  transform: scale(1.2);
+}
+
+/* Campo de pesquisa estilo Apple Store */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f1f1f1;
+  border-radius: 20px;
+  height: 36px;
+  width: 240px;
+  transition: all 0.3s ease;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  padding: 0 36px 0 12px;
+  height: 100%;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-box button {
+  position: absolute;
+  right: 6px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Resultados dropdown */
+#resultadoPesquisa {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  z-index: 1001;
+}
+
+#resultadoPesquisa::-webkit-scrollbar { width: 6px; }
+#resultadoPesquisa::-webkit-scrollbar-thumb { background: #c8102E; border-radius: 3px; }
+
+#resultadoPesquisa div {
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+#resultadoPesquisa div:hover { background: #f5f5f5; }
+
+.sugestao { font-style: italic; color: #555; }
+
+/* MOBILE: Ícone visível e input expandido ao tocar */
+@media (max-width: 768px) {
+  .search-box {
+    width: 36px;
+    cursor: pointer;
+  }
+
+  .search-box input {
+    display: none;
+  }
+
+  .search-box.expanded {
+    width: 200px;
+    top: 50px;
+    right: 10px;
+    position: absolute;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    background: #f1f1f1;
+  }
+
+  .search-box.expanded input {
+    display: block;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">LG GLOBAL STORE</div>
+    <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
+    <nav>
+      <a href="../dashboard.html">Início</a>
+      <a href="#">Produtos</a>
+      <a href="contactos.html">Contato</a>
+    </nav>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Pesquisar produtos..." autocomplete="off" />
+      <button id="btnPesquisar">🔍</button>
+      <div id="resultadoPesquisa"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="produtos-grid" id="produtosGrid">
+      <!-- Produto 1 -->
+      <div class="produto-card" data-nome="redmi">
+        <img class="produto-imagem" src="../xiaomi/Hfece79da26cf4165af4635f763420d07b.jpg" alt="redmi" />
+        <div class="produto-info">
+          <div class="produto-nome">REDMI 13C</div>
+         <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 8,500</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Produto 2 -->
+      <div class="produto-card" data-nome="ipad pro 11">
+        <img class="produto-imagem" src="../xiaomi/H3bb1a37fe15a4c5db3b4671b519a9c3eA.jpg" alt="iPad Pro" />
+        <div class="produto-info">
+          <div class="produto-nome">SMARTWATCH</div>
+         <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 2,500</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Produto 3 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp1.html">
+        <img class="produto-imagem" src="../xiaomi/H5abc25ce435b453db313766a18598485O.jpg" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">Airpods 4</div>
+         <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 1,300</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Produto 4 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp4.html">
+        <img class="produto-imagem" src="../xiaomi/H9fc44b38e5de46779f46a797278cf4778.jpg" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">Iphone Xs</div>
+         <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 15,000</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+      <!-- Produto 5 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp5.html">
+        <img class="produto-imagem" src="../xiaomi/HTB1BzNBXOzxK1RjSspjq6AS.pXam.jpg" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">Airpods 4</div>
+         <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 1,300</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+      <!-- Produto 6 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp6.html">
+        <img class="produto-imagem" src="../xiaomi/redmi141.jpg" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">Original Xiaomi 14 ultra</div>
+        <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 10,500.00</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+      <!-- Produto 7 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp7.html">
+        <img class="produto-imagem" src="../xiaomi/XIAO MI 4A1.jpg" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome"> XIAO MI 4A </div>
+         <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 3,000.00</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+      <!-- Produto 8 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp8.html">
+        <img class="produto-imagem" src="../xiaomi/Xiaomi Redmi 61.jpg" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome"> Xiaomi Redmi 6</div>
+        <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 4,500.00</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+      <!-- Produto 9 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp9.html">
+        <img class="produto-imagem" src="../xiaomi/Original Xiaomi 17 Pro Max 5G3.jpg" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">Original Xiaomi 17 Pro Max 5G</div>
+          <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 25,500.00</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Produto 10 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp10.html">
+        <img class="produto-imagem" src="../xiaomi/Xiaomi Mijia máquina de lavar ultra limpa tudo em uma lavadora e secadora 10kg5.png" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">Xiaomi Mijia máquina de lavar ultra limpa tudo em uma lavadora e secadora 10kg</div>
+         <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 1,300</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Produto 11 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp11.html">
+        <img class="produto-imagem" src="../xiaomi/Edição Aprimorada AI Robot Aspirador 1.png" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">Edição Aprimorada AI Robot Aspirador </div>
+         <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 1,300</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Produto 12 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp12.html">
+        <img class="produto-imagem" src="../xiaomi/Xiaomi RedmiBook Laptop Pro 151.png" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">Xiaomi RedmiBook Laptop Pro 15 2023 Ryzen R5 7640HS/R7 7840HS 16GB LPDDR5 RAM 512GB SSD 3200x2000 IPS tela WiFi6 Com Câmera</div>
+         <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 1,300</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Produto 13 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp13.html">
+        <img class="produto-imagem" src="../xiaomi/XIAOMIS Branco Super1.png" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">XIAOMIS Branco Super Forte Sucção Power Handheld Corded Aspirador De Pó Com Tubo De Metal Flexível</div>
+          <div class="produto-preco">MZN 1,300</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Produto 14 -->
+      <div class="produto-card" data-nome="macbook air">
+        <a href="itemapp14.html">
+        <img class="produto-imagem" src="../xiaomi/Xiaomi Mi Banda Inteligente 9 1.621.jpg" alt="MacBook Air" /></a>
+        <div class="produto-info">
+          <div class="produto-nome">Xiaomi Mi Banda Inteligente 9 1.62</div>
+          <div class="produto-avaliacao">⭐ ⭐ ⭐ ⭐ ⭐ <span style="font-size:14px;"></span></div>
+           <img class="emoji-icone" src="../cart/online-shopping.png" alt="emoji">
+
+          <div class="produto-preco">MZN 1,300</div>
+          <button class="btn-adicionar">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const input = document.getElementById('searchInput');
+    const resultadoPesquisa = document.getElementById('resultadoPesquisa');
+    const produtos = Array.from(document.querySelectorAll('.produto-card'));
+
+    input.addEventListener('input', () => {
+      const texto = input.value.toLowerCase().trim();
+      if (!texto) {
+        resultadoPesquisa.style.display = 'none';
+        return;
+      }
+
+      const resultados = produtos.filter(p => p.dataset.nome.includes(texto));
+
+      if (resultados.length === 0) {
+        resultadoPesquisa.innerHTML = '<div>Nenhum produto encontrado</div>';
+      } else {
+        resultadoPesquisa.innerHTML = resultados.map(p =>
+          `<div data-nome="${p.dataset.nome}">${p.querySelector('.produto-nome').textContent}</div>`
+        ).join('');
+      }
+      resultadoPesquisa.style.display = 'block';
+    });
+
+    resultadoPesquisa.addEventListener('click', (e) => {
+      if (e.target.dataset.nome) {
+        produtos.forEach(p => p.style.display = 'none');
+        const prod = produtos.find(p => p.dataset.nome === e.target.dataset.nome);
+        if (prod) prod.style.display = 'flex';
+        resultadoPesquisa.style.display = 'none';
+        input.value = e.target.textContent;
+      }
+    });
+
+    document.getElementById('btnPesquisar').addEventListener('click', () => {
+      const texto = input.value.toLowerCase().trim();
+      produtos.forEach(p => {
+        const nome = p.dataset.nome;
+        p.style.display = nome.includes(texto) ? 'flex' : 'none';
+      });
+      resultadoPesquisa.style.display = 'none';
+    });
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.search-box')) {
+        resultadoPesquisa.style.display = 'none';
+      }
+    });
+  </script>
+  <!-- Painel Lateral do Carrinho -->
+<div id="carrinhoLateral" style="
+  position: fixed;
+  right: -420px;
+  top: 0;
+  width: 420px;
+  height: 100%;
+  background: white;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.2);
+  padding: 20px;
+  z-index: 2000;
+  transition: 0.4s ease;
+  display: flex;
+  flex-direction: column;
+">
+  <div id="fecharCarrinho" style="font-size:20px;cursor:pointer;margin-bottom:10px;font-weight:bold;color:#c8102E;text-align:right">X</div>
+  <h2 style="margin-bottom:10px;">Carrinho</h2>
+  <div id="listaCarrinho"></div>
+  <div id="totalCarrinho" style="font-weight:bold;margin-top:15px;">Total: MZN 0</div>
+  <button id="btnPagar" style="margin-top:10px;background:#c8102E;color:white;padding:12px;border:none;border-radius:8px;cursor:pointer;font-size:16px;">Pagar</button>
+</div>
+
+<script>
+/* ======== CARRINHO GLOBAL ======== */
+
+// 1️⃣ Carregar carrinho salvo
+let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+function salvarCarrinho() {
+  localStorage.setItem("carrinho", JSON.stringify(carrinho));
+}
+
+// 🧮 Atualizar contador global (se existir)
+function atualizarContador() {
+  const contador = document.getElementById("contadorGlobal");
+  if (contador) {
+    let totalQtd = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+    contador.textContent = totalQtd;
+  }
+}
+
+// 🔥 Painel lateral
+const painel = document.getElementById("carrinhoLateral");
+const lista = document.getElementById("listaCarrinho");
+const totalDiv = document.getElementById("totalCarrinho");
+
+function abrirCarrinho() {
+  painel.style.right = "0";
+  renderCarrinho();
+}
+
+function fecharCarrinho() {
+  painel.style.right = "-420px";
+}
+
+document.getElementById("fecharCarrinho").onclick = fecharCarrinho;
+
+/* ======== ADICIONAR AO CARRINHO ======== */
+function adicionar(nome, preco, imagem) {
+  preco = Number(preco.toString().replace(/[^0-9]/g, ""));
+
+  let item = carrinho.find(p => p.nome === nome);
+
+  if (item) {
+    item.qtd++;
+  } else {
+    carrinho.push({ nome, preco, imagem, qtd: 1 });
+  }
+
+  salvarCarrinho();
+  atualizarContador();
+  abrirCarrinho();
+}
+
+/* ======== REMOVER ITEM ======== */
+function remover(i) {
+  carrinho.splice(i, 1);
+  salvarCarrinho();
+  renderCarrinho();
+  atualizarContador();
+}
+
+function adicionarSemAbrir(nome, preco, imagem) {
+  preco = Number(preco.toString().replace(/[^0-9]/g, ""));
+  
+  let item = carrinho.find(p => p.nome === nome);
+
+  if (item) {
+    item.qtd++;
+  } else {
+    carrinho.push({ nome, preco, imagem, qtd: 1 });
+  }
+
+  salvarCarrinho();
+  atualizarContador();
+  renderCarrinho();
+}
+
+/* ======== RENDERIZAR CARRINHO ======== */
+function renderCarrinho() {
+  lista.innerHTML = "";
+  let total = 0;
+
+  carrinho.forEach((item, i) => {
+    total += item.preco * item.qtd;
+    lista.innerHTML += `
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ddd;">
+        <span>${item.nome} — MZN ${item.preco} x ${item.qtd}</span>
+        <button onclick="remover(${i})" style="background:#c8102E;color:white;border:none;padding:4px 8px;border-radius:6px;">X</button>
+      </div>
+    `;
+  });
+
+  totalDiv.textContent = "Total: MZN " + total;
+}
+
+atualizarContador();
+
+/* ======== APLICAR A TODOS OS PRODUTOS ======== */
+document.querySelectorAll(".produto-card").forEach(prod => {
+  const nome = prod.querySelector(".produto-nome").textContent;
+  const preco = prod.querySelector(".produto-preco").textContent;
+  const imagem = prod.querySelector(".produto-imagem").src;
+
+ // Botão Comprar → redirecionar para um único link de pagamento
+prod.querySelector(".btn-adicionar").onclick = () => {
+  window.location.href = "pagar.html"; // coloque aqui o seu link único
+};
+
+  // Carinha emoji
+  let emoji = prod.querySelector(".emoji-icone");
+ if (emoji) {
+  emoji.onclick = () => adicionarSemAbrir(nome, preco, imagem);
+}
+
+});
+
+/* PAGAMENTO */
+document.getElementById("btnPagar").onclick = () => {
+  alert("Pagamento confirmado!");
+  carrinho = [];
+  salvarCarrinho();
+  atualizarContador();
+  fecharCarrinho();
+  renderCarrinho();
+};
+
+<!--pesquisa-->
+const searchBox = document.querySelector('.search-box');
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('btnPesquisar');
+
+// Lupa clicável no mobile
+searchBtn.addEventListener('click', (e) => {
+  if (window.innerWidth <= 768) {
+    e.stopPropagation();
+    searchBox.classList.toggle('expanded');
+    if (searchBox.classList.contains('expanded')) {
+      searchInput.focus();
+    } else {
+      searchInput.value = '';
+      atualizarResultados('');
+    }
+  } else {
+    atualizarResultados(searchInput.value);
+  }
+});
+
+// Fecha pesquisa ao clicar fora no mobile
+document.addEventListener('click', (event) => {
+  if (window.innerWidth <= 768 && !event.target.closest('.search-box')) {
+    searchBox.classList.remove('expanded');
+    searchInput.value = '';
+    atualizarResultados('');
+  }
+});
+</script>
+
+</body>
+</html>

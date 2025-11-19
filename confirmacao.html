@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirmação de Pedido - LG GLOBAL STORE</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+  body { background:#f5f5f5; padding:20px; }
+  h1 { text-align:center; color:#c8102E; margin-bottom:20px; }
+  .confirm-container { max-width:900px; margin:0 auto; background:#fff; padding:25px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+
+  table { width:100%; border-collapse:collapse; margin-bottom:20px; }
+  th, td { padding:12px 15px; text-align:left; border-bottom:1px solid #ddd; }
+  th { background:#c8102E; color:#fff; }
+  td img { width:60px; height:60px; object-fit:cover; border-radius:6px; }
+
+  #totalConfirm { text-align:right; font-size:20px; font-weight:bold; margin-bottom:20px; }
+
+  .payment-methods { margin-bottom:20px; }
+  .payment-methods label { display:block; padding:10px 15px; border:1px solid #ddd; border-radius:6px; margin-bottom:10px; cursor:pointer; transition:0.2s; }
+  .payment-methods input[type="radio"] { margin-right:10px; }
+  .payment-methods label:hover { background:#f0f0f0; border-color:#c8102E; }
+
+  #btnPagar { width:100%; padding:14px; background:#c8102E; color:white; font-size:18px; border:none; border-radius:8px; cursor:pointer; }
+  #btnPagar:hover { background:#9f0e24; }
+
+  .empty-msg { text-align:center; color:#666; padding:20px; font-size:18px; }
+
+  @media (max-width:600px){
+    th, td { font-size:14px; padding:8px; }
+    td img { width:40px; height:40px; }
+    #btnPagar { font-size:16px; padding:12px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Confirmação de Pedido</h1>
+
+<div class="confirm-container">
+
+  <!-- CAMPO NOME -->
+  <label style="font-weight:bold;">Seu Nome:</label>
+  <input id="clienteNome" type="text" placeholder="Digite seu nome"
+  style="width:100%; padding:10px; margin:10px 0 20px 0; border-radius:6px; border:1px solid #ccc;">
+
+  <!-- CAMPO LOCALIZAÇÃO (OBRIGATÓRIO) -->
+  <label style="font-weight:bold;">Sua Localização (Obrigatório):</label>
+  <input id="clienteLocalizacao" type="text" placeholder="Ex: Maputo, Matola, Bairro, Quarteirão..."
+  style="width:100%; padding:10px; margin:10px 0 20px 0; border-radius:6px; border:1px solid #ccc;">
+
+  <table id="confirmTable">
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Nome</th>
+        <th>Preço Unitário (MT)</th>
+        <th>Quantidade</th>
+        <th>Subtotal (MT)</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div id="totalConfirm">Total: 0 MT</div>
+
+  <div class="payment-methods">
+    <h3>Escolha a forma de pagamento:</h3>
+    <label><input type="radio" name="pagamento" value="MPesa"> MPesa-845075984</label>
+    <label><input type="radio" name="pagamento" value="e-Mola"> e-Mola-869988999</label>
+    <label><input type="radio" name="pagamento" value="Cartão (Visa/MasterCard)"> Cartão de Crédito/Débito</label>
+    <label><input type="radio" name="pagamento" value="PayPal"> PayPal</label>
+  </div>
+
+  <button id="btnPagar">Finalizar Pagamento</button>
+</div>
+
+<script>
+// =============================
+// 1) RECEBER CARRINHO DO LOCALSTORAGE
+// =============================
+let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+function renderCarrinho() {
+    const tbody = document.querySelector("#confirmTable tbody");
+    tbody.innerHTML = "";
+
+    if (carrinho.length === 0) {
+        return false; // Não renderiza — deixa para o produto individual
+    }
+
+    let total = 0;
+
+    carrinho.forEach(item => {
+        const subtotal = item.preco * item.qtd;
+        total += subtotal;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td><img src="${item.imagem}" alt="${item.nome}"></td>
+            <td>${item.nome}</td>
+            <td>${item.preco.toLocaleString('pt-MZ')} MT</td>
+            <td>${item.qtd}</td>
+            <td>${subtotal.toLocaleString('pt-MZ')} MT</td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    document.getElementById("totalConfirm").textContent =
+        "Total: " + total.toLocaleString('pt-MZ') + " MT";
+
+    return true; // Renderizou carrinho
+}
+
+
+
+// =============================
+// 2) RECEBER PRODUTO INDIVIDUAL VIA URL
+// =============================
+function getParams() {
+    const url = new URL(window.location.href);
+    return {
+        produto: url.searchParams.get('produto'),
+        preco: url.searchParams.get('preco'),
+        cor: url.searchParams.get('cor'),
+        memoria: url.searchParams.get('memoria'),
+        imagem: url.searchParams.get('imagem')
+    };
+}
+
+function renderProdutoIndividual() {
+    const dados = getParams();
+
+    if(!dados.produto){
+        document.querySelector('#confirmTable tbody').innerHTML =
+            `<tr><td colspan='5' class='empty-msg'>Nenhum produto recebido.</td></tr>`;
+        return;
+    }
+
+    const tbody = document.querySelector('#confirmTable tbody');
+    tbody.innerHTML = `
+      <tr>
+        <td><img src="${dados.imagem}" alt="${dados.produto}"></td>
+        <td>${dados.produto}<br><small>${dados.memoria}<br>Cor: ${dados.cor}</small></td>
+        <td>${dados.preco} MT</td>
+        <td>1</td>
+        <td>${dados.preco} MT</td>
+      </tr>
+    `;
+
+    document.getElementById('totalConfirm').textContent =
+        `Total: ${dados.preco} MT`;
+}
+
+
+
+// =============================
+// 3) SISTEMA INTELIGENTE – decide o que mostrar
+// =============================
+function iniciarConfirmacao() {
+    const mostrouCarrinho = renderCarrinho();
+
+    if (!mostrouCarrinho) {
+        renderProdutoIndividual();
+    }
+}
+
+iniciarConfirmacao();
+
+
+
+// =============================
+// 4) BOTÃO PAGAR – funciona para ambos sistemas
+// =============================
+document.getElementById("btnPagar").addEventListener("click", function() {
+
+    const metodo = document.querySelector('input[name="pagamento"]:checked');
+    if(!metodo){
+        alert("Selecione uma forma de pagamento!");
+        return;
+    }
+
+    const nome = document.getElementById("clienteNome").value.trim();
+    const localizacao = document.getElementById("clienteLocalizacao").value.trim();
+
+    if(localizacao === ""){
+        alert("Por favor, informe sua localização exata!");
+        return;
+    }
+
+    let listaProdutos = "";
+    let total = 0;
+
+    // Se carrinho existir → usa carrinho
+    if (carrinho.length > 0) {
+        carrinho.forEach(item => {
+            const subtotal = item.preco * item.qtd;
+            total += subtotal;
+            listaProdutos += `• ${item.nome} (x${item.qtd}) - ${subtotal} MT\n`;
+        });
+    }
+    // Se não houver carrinho → usa produto individual
+    else {
+        const dados = getParams();
+        listaProdutos += `• ${dados.produto} - ${dados.preco} MT\n`;
+        total = Number(dados.preco);
+    }
+
+    const mensagem =
+`*NOVO PEDIDO - LG GLOBAL STORE* 📦
+--------------------------------
+*Cliente:* ${nome || "Não informado"}
+*Localização:* ${localizacao}
+*Pagamento:* ${metodo.value}
+
+*Itens:*
+${listaProdutos}
+--------------------------------
+*Total:* ${total} MT
+--------------------------------
+Obrigado por comprar na LG GLOBAL STORE!`;
+
+    const numeroWhatsApp = "258845075984";
+    const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+
+    window.open(url, "_blank");
+
+    // Somente apaga carrinho APÓS o envio
+    localStorage.removeItem("carrinho");
+});
+</script>
+
+</body>
+</html>

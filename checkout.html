@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - LG GLOBAL STORE</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+  body { background:#f5f5f5; padding:20px; }
+
+  h1 { text-align:center; color:#c8102E; margin-bottom:20px; }
+  .checkout-container { max-width:900px; margin:0 auto; background:#fff; padding:25px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); overflow-x:auto; }
+
+  table { width:100%; border-collapse:collapse; margin-bottom:20px; min-width:600px; }
+  th, td { padding:12px 15px; text-align:left; border-bottom:1px solid #ddd; }
+  th { background:#c8102E; color:#fff; }
+  td img { width:60px; height:60px; object-fit:cover; border-radius:6px; }
+  
+  .btn-remover {
+      background:#c8102E;
+      color:#fff;
+      padding:6px 10px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:14px;
+  }
+
+  .btn-remover:hover {
+      background:#9f0e24;
+  }
+
+  #totalCheckout { text-align:right; font-size:20px; font-weight:bold; margin-bottom:20px; }
+
+  #btnFinalizar { width:100%; padding:14px; background:#c8102E; color:white; font-size:18px; border:none; border-radius:8px; cursor:pointer; }
+  #btnFinalizar:hover { background:#9f0e24; }
+
+  .empty-msg { text-align:center; color:#c8102E; padding:20px; font-size:18px; }
+
+  /* ===== RESPONSIVO ===== */
+  @media(max-width:768px){
+    body { padding:10px; }
+    .checkout-container { padding:15px; }
+    table { font-size:14px; }
+    td img { width:50px; height:50px; }
+    #totalCheckout { font-size:18px; }
+    #btnFinalizar { font-size:16px; padding:12px; }
+  }
+
+  @media(max-width:480px){
+    table, thead, tbody, th, td, tr { display:block; }
+    thead tr { display:none; }
+    tr { margin-bottom:15px; border:1px solid #ddd; border-radius:8px; padding:10px; background:#f9f9f9; }
+    td { text-align:right; padding:8px 10px; position:relative; }
+    td::before { 
+        content: attr(data-label); 
+        position:absolute; 
+        left:10px; 
+        top:8px; 
+        font-weight:bold; 
+        text-align:left;
+    }
+    td img { margin:0 auto 10px auto; display:block; }
+  }
+</style>
+
+</head>
+<body>
+
+<h1>Verificação</h1>
+
+<div class="checkout-container">
+  <table id="checkoutTable">
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Nome</th>
+        <th>Preço Unitário (MT)</th>
+        <th>Quantidade</th>
+        <th>Subtotal (MT)</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div id="totalCheckout">Total: 0 MT</div>
+
+  <button id="btnFinalizar">Finalizar Pagamento</button>
+</div>
+
+<script>
+let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+// Remover APENAS 1 unidade
+function removerItem(id) {
+    carrinho = carrinho.map(item => {
+        if (item.id === id) {
+            item.qtd -= 1;
+        }
+        return item;
+    }).filter(item => item.qtd > 0); // se chegar a 0, remove do carrinho
+
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+    renderCheckout();
+}
+
+function renderCheckout() {
+    const tbody = document.querySelector("#checkoutTable tbody");
+    tbody.innerHTML = "";
+
+    if(carrinho.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-msg">Seu carrinho está vazio</td></tr>`;
+        document.getElementById("totalCheckout").textContent = "Total: 0 MT";
+        return;
+    }
+
+    let total = 0;
+
+    carrinho.forEach(item => {
+        const subtotal = item.preco * item.qtd;
+        total += subtotal;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td data-label="Produto"><img src="${item.imagem}" alt="${item.nome}"></td>
+            <td data-label="Nome">${item.nome}</td>
+            <td data-label="Preço Unitário (MT)">${item.preco}</td>
+            <td data-label="Quantidade">${item.qtd}</td>
+            <td data-label="Subtotal (MT)">${subtotal}</td>
+            <td data-label="Remover">
+                 <button class="btn-remover" onclick="removerItem(${item.id})">Remover</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    document.getElementById("totalCheckout").textContent = "Total: " + total + " MT";
+}
+
+renderCheckout();
+
+document.getElementById("btnFinalizar").addEventListener("click", function() {
+    if(carrinho.length === 0) {
+        alert("O carrinho está vazio!");
+        return;
+    }
+
+    window.location.href = "confirmacao.html";
+});
+</script>
+
+</body>
+</html>

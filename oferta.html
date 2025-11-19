@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofertas Especiais - LG GLOBAL STORE</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+
+    body { background:#f5f5f5; padding-top:80px; }
+
+    /* ===== NAVBAR ===== */
+    header {
+      background-color: #f8f8f8;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #c8102E;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-icon { display: none; font-size: 28px; cursor: pointer; }
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+    nav a {
+      color: #444;
+      text-decoration: none;
+      font-size: 15px;
+      padding: 8px 0;
+      transition: color 0.2s;
+      
+    }
+    nav a:hover { color: #4e0713; }
+
+    @media (max-width: 768px) {
+      .menu-icon { display: block; }
+      nav { display: none;
+         flex-direction: column; 
+         background-color: #f8f8f8; 
+         width: 100%; 
+         position: absolute; 
+         top: 60px; 
+         left: 0; 
+         padding: 15px 0; 
+         gap: 15px; 
+         text-align: center; }
+      nav.active { display: flex; }
+    }
+
+    /* ===== OFERTAS ===== */
+    .ofertas { max-width: 1000px; margin: 0 auto; padding:20px; }
+
+    h2 {
+      text-align: center;
+      color: #c8102E;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+    h2 img.fire-gif {
+      width: 32px;
+      vertical-align: middle;
+      margin-right: px;
+    }
+
+    .oferta-lista {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .oferta-card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      width: 220px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .oferta-card:hover { transform: translateY(-5px); }
+
+    .oferta-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .oferta-card h3 { font-size: 18px; margin-bottom: 5px; }
+    .preco-original { text-decoration: line-through; color: #888; margin-bottom: 3px; }
+    .preco-oferta { font-size: 18px; font-weight: bold; color: #c8102E; margin-bottom: 10px; }
+
+    .oferta-card button {
+      padding: 8px 16px;
+      background: #c8102E;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .oferta-card button:hover { background: #9f0e24; }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .oferta-lista { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LG GLOBAL STORE</div>
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  <nav id="navbar">
+    <a href="dashboard.html">Início</a>
+    <a href="dashboard.html">Loja</a>
+    <a href="oferta.html">Ofertas</a>
+    <a href="contactos.html">Contacte-nos</a>
+    <a href="contactos.html">Ajuda</a>
+  </nav>
+</header>
+
+<section class="ofertas">
+  <h2>
+    <img src="icon/on fire smoking GIF by JoyPixels.gif" alt="Fogo" class="fire-gif">
+    Ofertas Especiais
+  </h2>
+  <div class="oferta-lista">
+    <div class="oferta-card">
+      <img src="img/oferta1.jpg" alt="Smartwatch Xiaomi" />
+      <h3>Smartwatch Xiaomi</h3>
+      <p class="preco-original">4.999 MZN</p>
+      <p class="preco-oferta">2.999 MZN</p>
+      <button>Ver Oferta</button>
+    </div>
+
+    <div class="oferta-card">
+      <img src="img/oferta2.jpg" alt="Fones Bluetooth" />
+      <h3>Fones Bluetooth</h3>
+      <p class="preco-original">1.500 MZN</p>
+      <p class="preco-oferta">999 MZN</p>
+      <button>Ver Oferta</button>
+    </div>
+
+    <div class="oferta-card">
+      <img src="img/oferta3.jpg" alt="Power Bank 20000mAh" />
+      <h3>Power Bank 20000mAh</h3>
+      <p class="preco-original">3.200 MZN</p>
+      <p class="preco-oferta">2.400 MZN</p>
+      <button>Ver Oferta</button>
+    </div>
+  </div>
+</section>
+
+<script>
+function toggleMenu() {
+  const navbar = document.getElementById("navbar");
+  navbar.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

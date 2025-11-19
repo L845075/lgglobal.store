@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Pagamento - MozPayment</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .painel-pagamento {
+      background: #fff;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #222;
+    }
+
+    .produto, .pagamento {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    select, input[type="number"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+
+    .total {
+      font-size: 18px;
+      margin: 15px 0;
+      color: #d30000;
+    }
+
+    .btn-pagar {
+      width: 100%;
+      padding: 12px;
+      background: #0d6efd;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-pagar:hover {
+      background: #084298;
+    }
+
+    .alerta {
+      color: #d30000;
+      font-size: 14px;
+      display: none;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="painel-pagamento">
+    <h2>Pagamento via MozPayment</h2>
+
+    <div class="produto">
+      <label>Produto:</label>
+      <div><strong>Airpods 4</strong></div>
+    </div>
+
+    <div class="produto">
+      <label>Cor:</label>
+      <select id="cor" onchange="atualizarEstoque()">
+        <option value="azul" data-estoque="5">Azul (0 unidades)</option>
+        <option value="preto" data-estoque="2">Preto (8 unidades)</option>
+        <option value="branco" data-estoque="1">Branco (17 unidade)</option>
+      </select>
+    </div>
+
+    <div class="produto">
+      <label>Quantidade:</label>
+      <input type="number" id="quantidade" min="1" value="1" oninput="calcularTotal()">
+      <div class="alerta" id="alertaEstoque">Quantidade excede o estoque disponível!</div>
+    </div>
+
+    <div class="produto">
+      <label>Preço unitário:</label>
+      <div>MZN <span id="precoUnitario">1300</span>,00</div>
+    </div>
+
+    <div class="total">
+      Total: MZN <span id="total">1300</span>,00
+    </div>
+
+    <div class="pagamento">
+      <label>Modalidade de Pagamento:</label>
+      <select id="modalidade">
+        <option value="mpesa">M-Pesa</option>
+        <option value="emola">e-Mola</option>
+        <option value="banco">Conta Bancária</option>
+      </select>
+    </div>
+
+    <div class="pagamento">
+      <label>PIN de Confirmação:</label>
+      <input type="password" id="pin" maxlength="6" placeholder="Digite seu PIN" />
+      <div class="alerta" id="alertaPIN">Digite um PIN válido (6 dígitos)</div>
+    </div>
+
+    <button class="btn-pagar" onclick="confirmarPagamento()">Confirmar Pagamento</button>
+  </div>
+
+  <script>
+    const precoUnitario = 1300;
+    const selectCor = document.getElementById('cor');
+    const inputQuantidade = document.getElementById('quantidade');
+    const alertaEstoque = document.getElementById('alertaEstoque');
+    const totalSpan = document.getElementById('total');
+    const pinInput = document.getElementById('pin');
+    const alertaPIN = document.getElementById('alertaPIN');
+
+    function atualizarEstoque() {
+      const estoque = parseInt(selectCor.selectedOptions[0].dataset.estoque);
+      inputQuantidade.max = estoque;
+      if (parseInt(inputQuantidade.value) > estoque) {
+        inputQuantidade.value = estoque;
+      }
+      calcularTotal();
+    }
+
+    function calcularTotal() {
+      const estoque = parseInt(selectCor.selectedOptions[0].dataset.estoque);
+      const quantidade = parseInt(inputQuantidade.value);
+      if (quantidade > estoque) {
+        alertaEstoque.style.display = 'block';
+        inputQuantidade.style.borderColor = 'red';
+      } else {
+        alertaEstoque.style.display = 'none';
+        inputQuantidade.style.borderColor = '#ccc';
+      }
+      const total = Math.min(quantidade, estoque) * precoUnitario;
+      totalSpan.innerText = total;
+    }
+
+    function confirmarPagamento() {
+      const cor = selectCor.value;
+      const quantidade = parseInt(inputQuantidade.value);
+      const estoque = parseInt(selectCor.selectedOptions[0].dataset.estoque);
+      const modalidade = document.getElementById('modalidade').value;
+      const pin = pinInput.value;
+
+      if (quantidade > estoque) {
+        alert("Erro: A quantidade solicitada excede o estoque.");
+        return;
+      }
+
+      if (!/^\d{6}$/.test(pin)) {
+        alertaPIN.style.display = 'block';
+        return;
+      } else {
+        alertaPIN.style.display = 'none';
+      }
+
+      alert(`✅ Pagamento confirmado via ${modalidade.toUpperCase()}!\nProduto: Airpods4\nCor: ${cor}\nQuantidade: ${quantidade}\nTotal: R$ ${quantidade * precoUnitario},00\nPIN: ${"*".repeat(pin.length)}`);
+      
+      // Aqui você pode enviar os dados para o servidor ou plugin MozPayment
+      // Em WordPress, você faria isso via AJAX para um endpoint do WooCommerce ou plugin MozPayment
+    }
+
+    // Inicializa o total
+    atualizarEstoque();
+  </script>
+
+</body>
+</html>
